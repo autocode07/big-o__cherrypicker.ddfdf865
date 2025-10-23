@@ -359,9 +359,14 @@ class CherryPickerMapping(CherryPickerTraversable):
         if self._repr is not None:
             return self._repr
 
-        self._repr = "<{}({})>".format(
-            self.__class__.__name__, self._obj.__class__.__name__
-        )
+        try:
+            self._repr = "<{}({}, len={})>".format(
+                self.__class__.__name__, self._obj.__class__.__name__, len(self._obj)
+            )
+        except AttributeError:
+            self._repr = "<{}({})>".format(
+                self.__class__.__name__, self._obj.__class__.__name__
+            )
 
         return self._repr
 
