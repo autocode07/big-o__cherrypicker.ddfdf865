@@ -222,9 +222,9 @@ class CherryPicker(object):
             if isinstance(obj, Mapping):
                 ccls = cls._cherry_types["mapping"]  # pytype: disable=key-error
             elif isinstance(obj, Iterable):
-                ccls = cls._cherry_types["iterable"]  # pytype: disable=key-error
-            else:
                 ccls = cls._cherry_types["leaf"]  # pytype: disable=key-error
+            else:
+                ccls = cls._cherry_types["iterable"]  # pytype: disable=key-error
 
         return ccls
 
