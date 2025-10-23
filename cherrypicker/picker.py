@@ -197,36 +197,12 @@ class CherryPicker(object):
         return _leaf_types, _leaf_funcs
 
     @classmethod
-    def _get_cherry_class(cls, obj, parent=None) -> Any:
-        ccls = None
-        if parent is None:
-            leaf_types = cls._leaf_types
-            leaf_funcs = cls._leaf_funcs
-        else:
-            leaf_types = parent._leaf_types
-            leaf_funcs = parent._leaf_funcs
-
-        if isinstance(obj, leaf_types):
-            ccls = cls._cherry_types["leaf"]  # pytype: disable=key-error
-        elif len(leaf_funcs) > 0:
-            for func in leaf_funcs:
-                try:
-                    if func(obj):
-                        ccls = cls._cherry_types["leaf"]  # pytype: disable=key-error
-                        break
-                except:
-                    # TODO: Should we warn, or have a user-defined action?
-                    pass
-
-        if ccls is None:
-            if isinstance(obj, Mapping):
-                ccls = cls._cherry_types["mapping"]  # pytype: disable=key-error
-            elif isinstance(obj, Iterable):
-                ccls = cls._cherry_types["iterable"]  # pytype: disable=key-error
-            else:
-                ccls = cls._cherry_types["leaf"]  # pytype: disable=key-error
-
-        return ccls
+    def _get_cherry_class(cls, obj, parent=None) ->Any:
+        """TODO: Implement this function"""
+        obj_type = type(obj)
+        if obj_type in cls._cherry_types:
+            return cls._cherry_types[obj_type]
+        return cls
 
     @classmethod
     def register_cherry_type(cls, cherry, typ) -> None:
