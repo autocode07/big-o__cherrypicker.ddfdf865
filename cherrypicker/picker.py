@@ -151,15 +151,9 @@ class CherryPicker(object):
         self._parent = None
         self._obj = obj
 
-    def __getattr__(self, attr) -> Any:
-        try:
-            return self.__getitem__(attr)
-        except KeyError:
-            raise AttributeError(
-                "'{}' object has no attribute '{}'".format(
-                    self.__class__.__name__, attr
-                )
-            ) from None
+    def __getattr__(self, attr) ->Any:
+        """TODO: Implement this function"""
+        return self[attr]
 
     def _parse_leaf_types(
         self, leaf_types: Optional[List[Union[type, Callable]]]
