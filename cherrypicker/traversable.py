@@ -422,19 +422,7 @@ class CherryPickerIterable(CherryPickerTraversable):
         return flats
 
     def flatten(self, delim="_", maxdepth=100):
-        with Parallel(self._effective_n_jobs) as parallel:
-            flats = parallel(
-                delayed(CherryPickerIterable._flatten)(
-                    chunk, delim=delim, maxdepth=maxdepth
-                )
-                for chunk in self._chunks()
-            )
-            if self._effective_n_jobs == 1:
-                flats = flats[0]
-            else:
-                flats = self._join_chunks(flats)
-
-            return self._make_child(flats, self._parent)
+        pass
 
     def keys(self, peek=5) -> list:
         """
