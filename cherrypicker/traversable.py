@@ -385,7 +385,7 @@ class CherryPickerMapping(CherryPickerTraversable):
             return self._opts["default"]
 
 
-class CherryPickerIterable(CherryPickerTraversable):
+class CherryPickerIterable():
     """
     A collection of objects to be cherry picked.
     """
