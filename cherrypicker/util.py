@@ -50,13 +50,6 @@ class OrderedSet(collections.abc.MutableSet):
             prev[2] = next
             next[1] = prev
 
-    def __iter__(self) -> Generator[Any, Any, None]:
-        end = self._end
-        curr = end[2]
-        while curr is not end:
-            yield curr[0]
-            curr = curr[2]
-
     def __reversed__(self) -> Generator[Any, Any, None]:
         end = self._end
         curr = end[1]
