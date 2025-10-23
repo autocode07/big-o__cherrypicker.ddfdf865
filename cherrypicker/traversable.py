@@ -158,62 +158,6 @@ class CherryPickerTraversable(CherryPicker):
     ) -> NoReturn:
         raise NotImplementedError()
 
-    # Needs to be a class method so we can parallelise it.
-    @classmethod
-    def _filter_item(
-        cls, obj, how, allow_wildcards, case_sensitive, regex, opts=None, **predicates
-    ) -> Optional[bool]:
-        if opts is None:
-            opts = cls._opts
-
-        for attr, pred in predicates.items():
-            if attr not in obj:
-                if opts["on_missing"] == "raise":
-                    raise AttributeError("`{}` attribute does not exist".format(attr))
-                res = False
-
-            else:
-                val = obj[attr]
-                res = False
-                try:
-                    if isinstance(pred, Callable):
-                        res = pred(val)
-                    elif hasattr(pred, "fullmatch"):
-                        res = pred.fullmatch(val) is not None
-                    elif isinstance(pred, (str, bytes)):
-                        if not case_sensitive:
-                            pred = pred.lower()
-                            val = val.lower()
-
-                        if regex:
-                            flags = 0 if case_sensitive else re.I
-                            res = re.fullmatch(pred, val, flags) is not None
-                        elif allow_wildcards:
-                            res = fnmatchcase(val, pred)
-                        else:
-                            res = pred == val
-                    else:
-                        res = pred == val
-
-                except cls._RE_ERR as e:
-                    # Invalid regex. Always raise.
-                    raise
-
-                except Exception as e:
-                    if opts["on_error"] == "raise":
-                        raise
-                    res = False
-
-            if res and how == "any":
-                return True
-            elif not res and how == "all":
-                return False
-
-        if how == "any":
-            return False
-        elif how == "all":
-            return True
-
     @property
     def flat(self):
         return self.flatten()
