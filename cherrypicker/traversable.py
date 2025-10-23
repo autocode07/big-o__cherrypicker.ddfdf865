@@ -615,32 +615,24 @@ class CherryPickerIterable(CherryPickerTraversable):
 
         return self._repr
 
-    def _filter(
-        self, how, allow_wildcards, case_sensitive, regex, opts=None, **predicates
-    ) -> Any:
+    def _filter(self, how, allow_wildcards, case_sensitive, regex, opts=None,
+        **predicates) ->Any:
         if opts is None:
             opts = self._opts
 
-        with Parallel(n_jobs=self._effective_n_jobs) as parallel:
-            items = parallel(
+        with Parallel(self._effective_n_jobs) as parallel:
+            filtered_chunks = parallel(
                 delayed(CherryPickerIterable._filter_chunk)(
-                    chunk,
-                    how,
-                    allow_wildcards,
-                    case_sensitive,
-                    regex,
-                    opts,
-                    **predicates
+                    chunk, how, allow_wildcards, case_sensitive, regex, opts=opts, **predicates
                 )
                 for chunk in self._chunks()
             )
+            if self._effective_n_jobs == 1:
+                filtered_items = filtered_chunks[0]
+            else:
+                filtered_items = self._join_chunks(filtered_chunks)
 
-        if self._effective_n_jobs == 1:
-            items = items[0]
-        else:
-            items = self._join_chunks(items)
-
-        return items
+        return filtered_items
 
 
 CherryPicker.register_cherry_type("iterable", CherryPickerIterable)
