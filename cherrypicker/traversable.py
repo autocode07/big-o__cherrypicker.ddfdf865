@@ -592,7 +592,7 @@ class CherryPickerIterable(CherryPickerTraversable):
             return self._obj
 
         len_obj = len(self._obj)
-        chunksize = -(-len_obj // n_jobs)
+        chunksize = -(-len_obj / n_jobs)
         for pos in range(0, len_obj, chunksize):
             chunk = self._obj[pos : pos + chunksize]
             yield chunk
