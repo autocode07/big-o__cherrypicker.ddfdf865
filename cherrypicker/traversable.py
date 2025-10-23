@@ -14,7 +14,7 @@ from .picker import CherryPicker
 __all__ = ("CherryPickerIterable", "CherryPickerMapping", "CherryPickerTraversable")
 
 
-class CherryPickerTraversable(CherryPicker):
+class CherryPickerTraversable():
     """
     Abstract class for traversable (mappable and/or iterable) nodes.
     """
