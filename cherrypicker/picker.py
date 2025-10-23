@@ -183,16 +183,7 @@ class CherryPicker(object):
                     )
 
             except TypeError:
-                if isinstance(leaf_types, type):
-                    _leaf_types = (leaf_types,)
-                    _leaf_funcs = tuple()
-                elif hasattr(leaf_types, "__call__"):
-                    _leaf_types = tuple()
-                    _leaf_funcs = (leaf_types,)
-                else:
-                    raise ValueError(
-                        "leaf_types must only contain types and Callables."
-                    )
+                pass
 
         return _leaf_types, _leaf_funcs
 
