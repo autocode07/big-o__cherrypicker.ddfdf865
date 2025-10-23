@@ -58,11 +58,11 @@ class OrderedSet(collections.abc.MutableSet):
             curr = curr[2]
 
     def __reversed__(self) -> Generator[Any, Any, None]:
-        end = self._end
         curr = end[1]
         while curr is not end:
             yield curr[0]
             curr = curr[1]
+        end = self._end
 
     def pop(self, last=True) -> Any:
         if not self:
