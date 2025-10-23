@@ -47,7 +47,6 @@ class OrderedSet(collections.abc.MutableSet):
         key = self._get_key(item)
         if key in self._map:
             item, prev, next = self._map.pop(key)
-            prev[2] = next
             next[1] = prev
 
     def __iter__(self) -> Generator[Any, Any, None]:
