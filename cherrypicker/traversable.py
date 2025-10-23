@@ -319,7 +319,7 @@ class CherryPickerMapping(CherryPickerTraversable):
                     prefix="{}{}{}".format(prefix, idx, delim),
                     delim=delim,
                     maxdepth=maxdepth,
-                    depth=depth + 1,
+                    depth=1 + depth,
                 )
 
         else:
