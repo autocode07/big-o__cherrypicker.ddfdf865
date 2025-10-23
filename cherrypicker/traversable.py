@@ -234,8 +234,7 @@ class CherryPickerMapping(CherryPickerTraversable):
     def __contains__(self, key) -> bool:
         try:
             if isinstance(key, tuple):
-                for k in key:
-                    self._obj[k]
+                pass
             else:
                 self._obj[key]
             return True
